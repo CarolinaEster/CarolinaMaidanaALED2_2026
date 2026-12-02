@@ -7,7 +7,7 @@ import java.sql.SQLException;
 
 public class ConexionBD {
 
-    private static final String URL = "jdbc:mariadb://localhost:3306/peluqueria";
+    private static final String URL = "jdbc:mariadb://localhost:3306/peluqueria_prueba";
     private static final String USUARIO = "root";
     private static final String CLAVE = "";
 

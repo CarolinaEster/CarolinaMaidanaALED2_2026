@@ -1,9 +1,11 @@
 /*
  * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
  * Click nbfs://nbhost/SystemFileSystem/Templates/GUIForms/JFrame.java to edit this template
- */
+ 
+*/
 package view;
-
+import model.Cliente;
+import model.Servicio;
 /**
  *
  * @author maida
@@ -13,10 +15,34 @@ public class FrmTurnos extends javax.swing.JFrame {
     /**
      * Creates new form FrmTurnos
      */
-    public FrmTurnos() {
-        initComponents();
-         cargarTurnos();
+  public FrmTurnos() {
+    initComponents();
+    cargarClientes();
+    cargarServicios();
+    cargarTurnos();
+  }
+
+private void cargarClientes() {
+    dao.TurnoDAO dao = new dao.TurnoDAO();
+
+    cmbClientes.removeAllItems();
+
+    for (model.Cliente cliente : dao.listarClientes()) {
+        cmbClientes.addItem(cliente);
     }
+}
+
+
+private void cargarServicios() {
+
+    dao.TurnoDAO dao = new dao.TurnoDAO();
+
+    cmbServicios.removeAllItems();
+
+    for (model.Servicio servicio : dao.listarServicios()) {
+        cmbServicios.addItem(servicio);
+    }
+}
 
 
 
@@ -28,17 +54,16 @@ private void cargarTurnos() {
             (javax.swing.table.DefaultTableModel) jTable1.getModel();
 
     modelo.setRowCount(0);
-
-    for (model.Turno turno : lista) {
-        modelo.addRow(new Object[]{
-            turno.getId(),
-            turno.getCliente(),
-            turno.getTelefono(),
-            turno.getFecha(),
-            turno.getHora(),
-            turno.getServicio()
-        });
-    }
+for (model.Turno turno : lista) {
+    modelo.addRow(new Object[]{
+        turno.getId(),
+        turno.getCliente().getNombre(),
+        turno.getCliente().getTelefono(),
+        turno.getFecha(),
+        turno.getHora(),
+        turno.getServicio().getNombreServicio()
+    });
+}
 }
 
 
@@ -57,25 +82,28 @@ private void cargarTurnos() {
 
         jLabel1 = new javax.swing.JLabel();
         jLabel2 = new javax.swing.JLabel();
-        jTextField1 = new javax.swing.JTextField();
+        txtCliente = new javax.swing.JTextField();
         jLabel3 = new javax.swing.JLabel();
-        jTextField2 = new javax.swing.JTextField();
+        txtTelefono = new javax.swing.JTextField();
         jLabel4 = new javax.swing.JLabel();
         jLabel5 = new javax.swing.JLabel();
         jLabel6 = new javax.swing.JLabel();
-        jTextField3 = new javax.swing.JTextField();
-        jTextField4 = new javax.swing.JTextField();
-        jTextField5 = new javax.swing.JTextField();
-        jButton1 = new javax.swing.JButton();
-        jButton2 = new javax.swing.JButton();
-        jButton3 = new javax.swing.JButton();
-        jButton4 = new javax.swing.JButton();
+        txtFecha = new javax.swing.JTextField();
+        txtHora = new javax.swing.JTextField();
+        txtServicio = new javax.swing.JTextField();
+        btnGuardarTurno = new javax.swing.JButton();
+        btnModificarTurno = new javax.swing.JButton();
+        btnEliminarTurno = new javax.swing.JButton();
+        btnLimpiarCampos = new javax.swing.JButton();
         jScrollPane1 = new javax.swing.JScrollPane();
         jTable1 = new javax.swing.JTable();
         jLabel7 = new javax.swing.JLabel();
-        jTextField6 = new javax.swing.JTextField();
-        jButton5 = new javax.swing.JButton();
-        jButton6 = new javax.swing.JButton();
+        txtFiltrarPorFecha = new javax.swing.JTextField();
+        btnFiltrar = new javax.swing.JButton();
+        btnMostrarTodos = new javax.swing.JButton();
+        btnNuevoCliente = new javax.swing.JButton();
+        cmbClientes = new javax.swing.JComboBox<>();
+        cmbServicios = new javax.swing.JComboBox<>();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
 
@@ -83,11 +111,17 @@ private void cargarTurnos() {
 
         jLabel2.setText("Cliente:");
 
+        txtCliente.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                txtClienteActionPerformed(evt);
+            }
+        });
+
         jLabel3.setText("Teléfono:");
 
-        jTextField2.addActionListener(new java.awt.event.ActionListener() {
+        txtTelefono.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
-                jTextField2ActionPerformed(evt);
+                txtTelefonoActionPerformed(evt);
             }
         });
 
@@ -97,43 +131,43 @@ private void cargarTurnos() {
 
         jLabel6.setText("Servicio");
 
-        jTextField3.addActionListener(new java.awt.event.ActionListener() {
+        txtFecha.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
-                jTextField3ActionPerformed(evt);
+                txtFechaActionPerformed(evt);
             }
         });
 
-        jTextField5.addActionListener(new java.awt.event.ActionListener() {
+        txtServicio.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
-                jTextField5ActionPerformed(evt);
+                txtServicioActionPerformed(evt);
             }
         });
 
-        jButton1.setText("Guardar Turno");
-        jButton1.addActionListener(new java.awt.event.ActionListener() {
+        btnGuardarTurno.setText("Guardar Turno");
+        btnGuardarTurno.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
-                jButton1ActionPerformed(evt);
+                btnGuardarTurnoActionPerformed(evt);
             }
         });
 
-        jButton2.setText("Modificar Turno");
-        jButton2.addActionListener(new java.awt.event.ActionListener() {
+        btnModificarTurno.setText("Modificar Turno");
+        btnModificarTurno.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
-                jButton2ActionPerformed(evt);
+                btnModificarTurnoActionPerformed(evt);
             }
         });
 
-        jButton3.setText("Eliminar Turno");
-        jButton3.addActionListener(new java.awt.event.ActionListener() {
+        btnEliminarTurno.setText("Eliminar Turno");
+        btnEliminarTurno.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
-                jButton3ActionPerformed(evt);
+                btnEliminarTurnoActionPerformed(evt);
             }
         });
 
-        jButton4.setText("Limpiar Campos");
-        jButton4.addActionListener(new java.awt.event.ActionListener() {
+        btnLimpiarCampos.setText("Limpiar Campos");
+        btnLimpiarCampos.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
-                jButton4ActionPerformed(evt);
+                btnLimpiarCamposActionPerformed(evt);
             }
         });
 
@@ -157,23 +191,42 @@ private void cargarTurnos() {
 
         jLabel7.setText("Filtrar por fecha");
 
-        jTextField6.addActionListener(new java.awt.event.ActionListener() {
+        txtFiltrarPorFecha.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
-                jTextField6ActionPerformed(evt);
+                txtFiltrarPorFechaActionPerformed(evt);
             }
         });
 
-        jButton5.setText("Filtrar");
-        jButton5.addActionListener(new java.awt.event.ActionListener() {
+        btnFiltrar.setText("Filtrar");
+        btnFiltrar.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
-                jButton5ActionPerformed(evt);
+                btnFiltrarActionPerformed(evt);
             }
         });
 
-        jButton6.setText("Mostrar Todos");
-        jButton6.addActionListener(new java.awt.event.ActionListener() {
+        btnMostrarTodos.setText("Mostrar Todos");
+        btnMostrarTodos.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
-                jButton6ActionPerformed(evt);
+                btnMostrarTodosActionPerformed(evt);
+            }
+        });
+
+        btnNuevoCliente.setText("Nuevo Cliente");
+        btnNuevoCliente.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                btnNuevoClienteActionPerformed(evt);
+            }
+        });
+
+        cmbClientes.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                cmbClientesActionPerformed(evt);
+            }
+        });
+
+        cmbServicios.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                cmbServiciosActionPerformed(evt);
             }
         });
 
@@ -182,328 +235,494 @@ private void cargarTurnos() {
         layout.setHorizontalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(layout.createSequentialGroup()
-                .addGap(23, 23, 23)
-                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                    .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                        .addGroup(layout.createSequentialGroup()
-                            .addComponent(jLabel6, javax.swing.GroupLayout.PREFERRED_SIZE, 47, javax.swing.GroupLayout.PREFERRED_SIZE)
-                            .addGap(57, 57, 57))
-                        .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, layout.createSequentialGroup()
-                            .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                                .addComponent(jLabel4, javax.swing.GroupLayout.PREFERRED_SIZE, 57, javax.swing.GroupLayout.PREFERRED_SIZE)
-                                .addComponent(jLabel3, javax.swing.GroupLayout.PREFERRED_SIZE, 55, javax.swing.GroupLayout.PREFERRED_SIZE)
-                                .addComponent(jLabel2, javax.swing.GroupLayout.PREFERRED_SIZE, 55, javax.swing.GroupLayout.PREFERRED_SIZE))
-                            .addGap(45, 45, 45)))
-                    .addGroup(layout.createSequentialGroup()
-                        .addComponent(jLabel5, javax.swing.GroupLayout.PREFERRED_SIZE, 55, javax.swing.GroupLayout.PREFERRED_SIZE)
-                        .addGap(49, 49, 49)))
-                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                    .addComponent(jTextField4, javax.swing.GroupLayout.Alignment.TRAILING, javax.swing.GroupLayout.PREFERRED_SIZE, 155, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
-                        .addComponent(jTextField1, javax.swing.GroupLayout.DEFAULT_SIZE, 155, Short.MAX_VALUE)
-                        .addComponent(jTextField2)
-                        .addComponent(jTextField3)
-                        .addComponent(jTextField5)))
-                .addGap(0, 28, Short.MAX_VALUE)
-                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                    .addGroup(layout.createSequentialGroup()
-                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 28, Short.MAX_VALUE)
-                        .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
-                            .addComponent(jScrollPane1, javax.swing.GroupLayout.PREFERRED_SIZE, 591, javax.swing.GroupLayout.PREFERRED_SIZE)
-                            .addGroup(layout.createSequentialGroup()
-                                .addComponent(jLabel7, javax.swing.GroupLayout.PREFERRED_SIZE, 114, javax.swing.GroupLayout.PREFERRED_SIZE)
-                                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                                .addComponent(jTextField6, javax.swing.GroupLayout.PREFERRED_SIZE, 95, javax.swing.GroupLayout.PREFERRED_SIZE)
-                                .addGap(27, 27, 27)
-                                .addComponent(jButton5, javax.swing.GroupLayout.PREFERRED_SIZE, 86, javax.swing.GroupLayout.PREFERRED_SIZE)
-                                .addGap(186, 186, 186)))
-                        .addGap(27, 27, 27))
-                    .addGroup(layout.createSequentialGroup()
-                        .addGap(9, 9, 9)
-                        .addComponent(jLabel1, javax.swing.GroupLayout.PREFERRED_SIZE, 385, javax.swing.GroupLayout.PREFERRED_SIZE)
-                        .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))))
-            .addGroup(layout.createSequentialGroup()
                 .addGap(41, 41, 41)
-                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
-                    .addComponent(jButton2, javax.swing.GroupLayout.PREFERRED_SIZE, 161, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addComponent(jButton1, javax.swing.GroupLayout.PREFERRED_SIZE, 161, javax.swing.GroupLayout.PREFERRED_SIZE))
+                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addComponent(btnNuevoCliente, javax.swing.GroupLayout.PREFERRED_SIZE, 161, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(btnGuardarTurno, javax.swing.GroupLayout.PREFERRED_SIZE, 161, javax.swing.GroupLayout.PREFERRED_SIZE))
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 186, Short.MAX_VALUE)
+                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addComponent(btnMostrarTodos, javax.swing.GroupLayout.PREFERRED_SIZE, 160, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(btnModificarTurno, javax.swing.GroupLayout.PREFERRED_SIZE, 161, javax.swing.GroupLayout.PREFERRED_SIZE))
+                .addGap(167, 167, 167)
+                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addComponent(btnEliminarTurno, javax.swing.GroupLayout.PREFERRED_SIZE, 161, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(btnLimpiarCampos, javax.swing.GroupLayout.PREFERRED_SIZE, 161, javax.swing.GroupLayout.PREFERRED_SIZE))
+                .addGap(206, 206, 206))
+            .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, layout.createSequentialGroup()
+                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                .addComponent(jLabel1, javax.swing.GroupLayout.PREFERRED_SIZE, 385, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addGap(318, 318, 318))
+            .addGroup(layout.createSequentialGroup()
+                .addContainerGap()
+                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addComponent(jLabel4, javax.swing.GroupLayout.PREFERRED_SIZE, 57, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(jLabel3, javax.swing.GroupLayout.PREFERRED_SIZE, 55, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(jLabel2, javax.swing.GroupLayout.PREFERRED_SIZE, 55, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(jLabel5, javax.swing.GroupLayout.PREFERRED_SIZE, 55, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(jLabel6, javax.swing.GroupLayout.PREFERRED_SIZE, 47, javax.swing.GroupLayout.PREFERRED_SIZE))
+                .addGap(24, 24, 24)
+                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addComponent(txtCliente, javax.swing.GroupLayout.PREFERRED_SIZE, 124, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(txtTelefono, javax.swing.GroupLayout.PREFERRED_SIZE, 124, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(txtFecha, javax.swing.GroupLayout.PREFERRED_SIZE, 124, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(txtHora, javax.swing.GroupLayout.PREFERRED_SIZE, 124, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(txtServicio, javax.swing.GroupLayout.PREFERRED_SIZE, 124, javax.swing.GroupLayout.PREFERRED_SIZE))
+                .addGap(58, 58, 58)
+                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
+                    .addComponent(cmbClientes, 0, 94, Short.MAX_VALUE)
+                    .addComponent(cmbServicios, 0, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
                 .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                     .addGroup(layout.createSequentialGroup()
-                        .addGap(55, 55, 55)
-                        .addComponent(jButton6, javax.swing.GroupLayout.PREFERRED_SIZE, 135, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addGap(135, 135, 135)
+                        .addComponent(jLabel7, javax.swing.GroupLayout.PREFERRED_SIZE, 114, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                        .addComponent(txtFiltrarPorFecha, javax.swing.GroupLayout.PREFERRED_SIZE, 95, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addGap(27, 27, 27)
+                        .addComponent(btnFiltrar, javax.swing.GroupLayout.PREFERRED_SIZE, 86, javax.swing.GroupLayout.PREFERRED_SIZE)
                         .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
-                    .addGroup(layout.createSequentialGroup()
-                        .addGap(223, 223, 223)
-                        .addComponent(jButton4, javax.swing.GroupLayout.PREFERRED_SIZE, 161, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, layout.createSequentialGroup()
                         .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                        .addComponent(jButton3, javax.swing.GroupLayout.PREFERRED_SIZE, 161, javax.swing.GroupLayout.PREFERRED_SIZE)
-                        .addGap(49, 49, 49))))
+                        .addComponent(jScrollPane1, javax.swing.GroupLayout.PREFERRED_SIZE, 561, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addGap(73, 73, 73))))
         );
         layout.setVerticalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(layout.createSequentialGroup()
-                .addGap(18, 18, 18)
+                .addContainerGap()
                 .addComponent(jLabel1, javax.swing.GroupLayout.PREFERRED_SIZE, 47, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addGap(18, 18, 18)
-                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
-                    .addGroup(layout.createSequentialGroup()
-                        .addGap(0, 0, Short.MAX_VALUE)
-                        .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                            .addComponent(jButton4)
-                            .addComponent(jButton3)))
+                .addGap(30, 30, 30)
+                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                     .addGroup(layout.createSequentialGroup()
                         .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                             .addGroup(layout.createSequentialGroup()
-                                .addComponent(jScrollPane1, javax.swing.GroupLayout.PREFERRED_SIZE, 260, javax.swing.GroupLayout.PREFERRED_SIZE)
-                                .addGap(27, 27, 27)
-                                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                                    .addComponent(jLabel7, javax.swing.GroupLayout.PREFERRED_SIZE, 23, javax.swing.GroupLayout.PREFERRED_SIZE)
-                                    .addComponent(jTextField6, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                                    .addComponent(jButton5))
-                                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 40, Short.MAX_VALUE))
-                            .addGroup(layout.createSequentialGroup()
-                                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                                    .addComponent(jTextField1, javax.swing.GroupLayout.PREFERRED_SIZE, 22, javax.swing.GroupLayout.PREFERRED_SIZE)
-                                    .addComponent(jLabel2, javax.swing.GroupLayout.PREFERRED_SIZE, 36, javax.swing.GroupLayout.PREFERRED_SIZE))
-                                .addGap(27, 27, 27)
-                                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                                    .addComponent(jLabel3, javax.swing.GroupLayout.PREFERRED_SIZE, 36, javax.swing.GroupLayout.PREFERRED_SIZE)
-                                    .addComponent(jTextField2, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
-                                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
+                                    .addGroup(layout.createSequentialGroup()
+                                        .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                                            .addComponent(txtCliente, javax.swing.GroupLayout.PREFERRED_SIZE, 22, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                            .addComponent(jLabel2, javax.swing.GroupLayout.PREFERRED_SIZE, 36, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                            .addComponent(cmbClientes, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+                                        .addGap(63, 63, 63))
+                                    .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                                        .addComponent(jLabel3, javax.swing.GroupLayout.PREFERRED_SIZE, 36, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                        .addComponent(txtTelefono, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)))
                                 .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                                    .addComponent(jTextField3, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                                    .addComponent(jLabel4, javax.swing.GroupLayout.PREFERRED_SIZE, 35, javax.swing.GroupLayout.PREFERRED_SIZE))
-                                .addGap(27, 27, 27)
-                                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                                    .addComponent(jLabel5, javax.swing.GroupLayout.PREFERRED_SIZE, 38, javax.swing.GroupLayout.PREFERRED_SIZE)
-                                    .addComponent(jTextField4, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
-                                .addGap(18, 18, 18)
+                                    .addGroup(layout.createSequentialGroup()
+                                        .addGap(31, 31, 31)
+                                        .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                                            .addComponent(jLabel4, javax.swing.GroupLayout.PREFERRED_SIZE, 35, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                            .addComponent(txtFecha, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)))
+                                    .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, layout.createSequentialGroup()
+                                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 101, Short.MAX_VALUE)
+                                        .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                                            .addComponent(jLabel5, javax.swing.GroupLayout.PREFERRED_SIZE, 38, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                            .addComponent(txtHora, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))))
+                                .addGap(26, 26, 26)
                                 .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
                                     .addComponent(jLabel6, javax.swing.GroupLayout.PREFERRED_SIZE, 30, javax.swing.GroupLayout.PREFERRED_SIZE)
-                                    .addComponent(jTextField5, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
-                                .addGap(18, 18, 18)
-                                .addComponent(jButton1, javax.swing.GroupLayout.PREFERRED_SIZE, 41, javax.swing.GroupLayout.PREFERRED_SIZE)
-                                .addGap(2, 2, 2)))
-                        .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                                    .addComponent(txtServicio, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                    .addComponent(cmbServicios, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+                                .addGap(50, 50, 50))
                             .addGroup(layout.createSequentialGroup()
-                                .addGap(43, 43, 43)
-                                .addComponent(jButton2, javax.swing.GroupLayout.PREFERRED_SIZE, 45, javax.swing.GroupLayout.PREFERRED_SIZE))
-                            .addComponent(jButton6, javax.swing.GroupLayout.PREFERRED_SIZE, 43, javax.swing.GroupLayout.PREFERRED_SIZE))))
-                .addGap(64, 64, 64))
+                                .addComponent(jScrollPane1, javax.swing.GroupLayout.PREFERRED_SIZE, 260, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)))
+                        .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                            .addComponent(btnNuevoCliente, javax.swing.GroupLayout.PREFERRED_SIZE, 38, javax.swing.GroupLayout.PREFERRED_SIZE)
+                            .addComponent(btnMostrarTodos, javax.swing.GroupLayout.PREFERRED_SIZE, 32, javax.swing.GroupLayout.PREFERRED_SIZE)
+                            .addComponent(btnLimpiarCampos))
+                        .addGap(33, 33, 33))
+                    .addGroup(layout.createSequentialGroup()
+                        .addGap(287, 287, 287)
+                        .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                            .addComponent(jLabel7, javax.swing.GroupLayout.PREFERRED_SIZE, 23, javax.swing.GroupLayout.PREFERRED_SIZE)
+                            .addComponent(txtFiltrarPorFecha, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                            .addComponent(btnFiltrar))
+                        .addGap(2, 2, 2)))
+                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                    .addComponent(btnGuardarTurno, javax.swing.GroupLayout.PREFERRED_SIZE, 41, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(btnModificarTurno, javax.swing.GroupLayout.PREFERRED_SIZE, 33, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(btnEliminarTurno))
+                .addGap(46, 46, 46))
         );
 
         pack();
     }// </editor-fold>//GEN-END:initComponents
 
-    private void jTextField5ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jTextField5ActionPerformed
+    private void txtServicioActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_txtServicioActionPerformed
         // TODO add your handling code here:
-    }//GEN-LAST:event_jTextField5ActionPerformed
+    }//GEN-LAST:event_txtServicioActionPerformed
 
-    private void jButton2ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton2ActionPerformed
+    private void btnModificarTurnoActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnModificarTurnoActionPerformed
+ 
+
     int fila = jTable1.getSelectedRow();
 
-if (fila == -1) {
-    javax.swing.JOptionPane.showMessageDialog(this,
-            "Seleccioná un turno de la tabla para modificarlo.");
-    return;
-}
-
-int id = Integer.parseInt(jTable1.getValueAt(fila, 0).toString());
-
-String cliente = jTextField1.getText().trim();
-String telefono = jTextField2.getText().trim();
-String fecha = jTextField3.getText().trim();
-String hora = jTextField4.getText().trim();
-String servicio = jTextField5.getText().trim();
-
-if (cliente.isEmpty() || telefono.isEmpty()
-        || fecha.isEmpty() || hora.isEmpty() || servicio.isEmpty()) {
-    javax.swing.JOptionPane.showMessageDialog(this,
-            "Completá todos los campos.");
-    return;
-}
-
-try {
-    model.Turno turno = new model.Turno(
-            id, cliente, telefono, fecha, hora, servicio);
-
-    dao.TurnoDAO dao = new dao.TurnoDAO();
-
-    if (dao.modificarTurno(turno)) {
+    if (fila == -1) {
         javax.swing.JOptionPane.showMessageDialog(this,
-                "Turno modificado correctamente.");
-        cargarTurnos();
-    } else {
-        javax.swing.JOptionPane.showMessageDialog(this,
-                "No se pudo modificar el turno.");
+                "Seleccioná un turno de la tabla para modificarlo.");
+        return;
     }
 
-} catch (Exception e) {
-    javax.swing.JOptionPane.showMessageDialog(this,
-            "Revisá la fecha y la hora. Usá AAAA-MM-DD y HH:MM.");
-}
-    }//GEN-LAST:event_jButton2ActionPerformed
+    int id = Integer.parseInt(
+            jTable1.getValueAt(fila, 0).toString());
 
-    private void jButton1ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton1ActionPerformed
+    model.Cliente clienteObj =
+            (model.Cliente) cmbClientes.getSelectedItem();
+
+    model.Servicio servicioObj =
+            (model.Servicio) cmbServicios.getSelectedItem();
+
+    String fecha = txtFecha.getText().trim();
+    String hora = txtHora.getText().trim();
+
+    if (clienteObj == null || servicioObj == null ||
+            fecha.isEmpty() || hora.isEmpty()) {
+
+        javax.swing.JOptionPane.showMessageDialog(this,
+                "Completá todos los campos.");
+        return;
+    }
+
+    try {
+        dao.TurnoDAO dao = new dao.TurnoDAO();
+
+        // Comprobar disponibilidad, excluyendo el turno seleccionado
+        if (dao.existeTurnoEnFechaHora(fecha, hora, id)) {
+            javax.swing.JOptionPane.showMessageDialog(this,
+                    "No se puede modificar: ese día y horario ya están ocupados.");
+            return;
+        }
+
+        model.Turno turno = new model.Turno(
+                id, clienteObj, fecha, hora, servicioObj);
+
+        if (dao.modificarTurno(turno)) {
+            javax.swing.JOptionPane.showMessageDialog(this,
+                    "Turno modificado correctamente.");
+            cargarTurnos();
+        } else {
+            javax.swing.JOptionPane.showMessageDialog(this,
+                    "No se pudo modificar el turno.");
+        }
+
+    } catch (Exception e) {
+        javax.swing.JOptionPane.showMessageDialog(this,
+                "Revisá la fecha y la hora. Usá AAAA-MM-DD y HH:MM.");
+    }                                       
+
+
+    }//GEN-LAST:event_btnModificarTurnoActionPerformed
+
+    private void btnGuardarTurnoActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnGuardarTurnoActionPerformed
+ 
+
+    model.Cliente clienteObj =
+            (model.Cliente) cmbClientes.getSelectedItem();
+
+    model.Servicio servicioObj =
+            (model.Servicio) cmbServicios.getSelectedItem();
+
+    String fecha = txtFecha.getText().trim();
+    String hora = txtHora.getText().trim();
+
+    if (clienteObj == null || servicioObj == null ||
+            fecha.isEmpty() || hora.isEmpty()) {
+
+        javax.swing.JOptionPane.showMessageDialog(this,
+                "Completá todos los campos.");
+        return;
+    }
+
+    // Convertir la fecha al formato que necesita MariaDB
+    try {
+        java.time.LocalDate fechaConvertida;
+
+        if (fecha.contains("/")) {
+            java.time.format.DateTimeFormatter formato =
+                    java.time.format.DateTimeFormatter
+                            .ofPattern("dd/MM/uuuu")
+                            .withResolverStyle(
+                                    java.time.format.ResolverStyle.STRICT);
+
+            fechaConvertida =
+                    java.time.LocalDate.parse(fecha, formato);
+
+        } else {
+            fechaConvertida =
+                    java.time.LocalDate.parse(fecha);
+        }
+
+        fecha = fechaConvertida.toString();
+
+    } catch (java.time.format.DateTimeParseException e) {
+        javax.swing.JOptionPane.showMessageDialog(this,
+                "Fecha incorrecta. Usá DD/MM/AAAA o AAAA-MM-DD.");
+        return;
+    }
+
+    try {
+        dao.TurnoDAO dao = new dao.TurnoDAO();
+
+        if (dao.existeTurnoEnFechaHora(fecha, hora, 0)) {
+            javax.swing.JOptionPane.showMessageDialog(this,
+                    "Ya existe un turno registrado para ese día y horario.");
+            return;
+        }
+
+        model.Turno turno = new model.Turno(
+                0, clienteObj, fecha, hora, servicioObj);
+
+        if (dao.insertarTurno(turno)) {
+            javax.swing.JOptionPane.showMessageDialog(this,
+                    "Turno guardado correctamente.");
+            cargarTurnos();
+        } else {
+            javax.swing.JOptionPane.showMessageDialog(this,
+                    "No se pudo guardar el turno.");
+        }
+
+    } catch (Exception e) {
+        javax.swing.JOptionPane.showMessageDialog(this,
+                "No se pudo guardar el turno. Revisá la fecha y la hora.");
+    }
+
+
+                                                                                                                         
     
-String cliente = jTextField1.getText().trim();
-String telefono = jTextField2.getText().trim();
-String fecha = jTextField3.getText().trim();
-String hora = jTextField4.getText().trim();
-String servicio = jTextField5.getText().trim();
-
-if (cliente.isEmpty() || telefono.isEmpty() ||
-    fecha.isEmpty() || hora.isEmpty() || servicio.isEmpty()) {
-
-    javax.swing.JOptionPane.showMessageDialog(this,
-            "Completá todos los campos.");
-
-    return;
-}
-
-try {
-    model.Turno turno = new model.Turno(
-            0, cliente, telefono, fecha, hora, servicio);
-
-    dao.TurnoDAO dao = new dao.TurnoDAO();
-
-    if (dao.insertarTurno(turno)) {
-        javax.swing.JOptionPane.showMessageDialog(this,
-                "Turno guardado correctamente.");
-        cargarTurnos();
-    } else {
-        javax.swing.JOptionPane.showMessageDialog(this,
-                "No se pudo guardar el turno.");
-    }
-
-} catch (java.time.format.DateTimeParseException e) {
-    javax.swing.JOptionPane.showMessageDialog(this,
-            "La fecha no es válida. Usá el formato AAAA-MM-DD. Ejemplo: 2026-10-20.");
-
-} catch (Exception e) {
-    javax.swing.JOptionPane.showMessageDialog(this,
-            "No se pudo guardar el turno. Revisá que la fecha sea AAAA-MM-DD y la hora HH:MM.");
-}
-
-
-    }//GEN-LAST:event_jButton1ActionPerformed
+    }//GEN-LAST:event_btnGuardarTurnoActionPerformed
 
     private void jTable1MouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_jTable1MouseClicked
+                                       
+
+
     int fila = jTable1.getSelectedRow();
 
-if (fila != -1) {
-    jTextField1.setText(jTable1.getValueAt(fila, 1).toString());
-    jTextField2.setText(jTable1.getValueAt(fila, 2).toString());
-    jTextField3.setText(jTable1.getValueAt(fila, 3).toString());
-    jTextField4.setText(jTable1.getValueAt(fila, 4).toString());
-    jTextField5.setText(jTable1.getValueAt(fila, 5).toString());
-}
+    if (fila != -1) {
+
+        String nombreCliente = jTable1.getValueAt(fila, 1).toString();
+        String telefono = jTable1.getValueAt(fila, 2).toString();
+        String fecha = jTable1.getValueAt(fila, 3).toString();
+        String hora = jTable1.getValueAt(fila, 4).toString();
+        String nombreServicio = jTable1.getValueAt(fila, 5).toString();
+
+        dao.TurnoDAO dao = new dao.TurnoDAO();
+
+        // Buscar y seleccionar el cliente
+        model.Cliente clienteObj =
+                dao.buscarCliente(nombreCliente, telefono);
+
+        if (clienteObj != null) {
+            cmbClientes.setSelectedItem(clienteObj);
+            txtTelefono.setText(clienteObj.getTelefono());
+        } else {
+            cmbClientes.setSelectedIndex(-1);
+            txtTelefono.setText(telefono);
+        }
+
+        // Buscar y seleccionar el servicio
+        model.Servicio servicioObj =
+                dao.buscarServicio(nombreServicio);
+
+        if (servicioObj != null) {
+            cmbServicios.setSelectedItem(servicioObj);
+        } else {
+            cmbServicios.setSelectedIndex(-1);
+        }
+
+        txtFecha.setText(fecha);
+        txtHora.setText(hora);
+    }
+
+
+
+
     }//GEN-LAST:event_jTable1MouseClicked
 
-    private void jButton3ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton3ActionPerformed
-     int fila = jTable1.getSelectedRow();
+    private void btnEliminarTurnoActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnEliminarTurnoActionPerformed
+                                           
+    int fila = jTable1.getSelectedRow();
 
-if (fila == -1) {
-    javax.swing.JOptionPane.showMessageDialog(this,
-            "Seleccioná un turno de la tabla para eliminarlo.");
-    return;
-}
-
-int id = Integer.parseInt(jTable1.getValueAt(fila, 0).toString());
-
-int respuesta = javax.swing.JOptionPane.showConfirmDialog(this,
-        "¿Estás segura de que querés eliminar este turno?",
-        "Confirmar eliminación",
-        javax.swing.JOptionPane.YES_NO_OPTION);
-
-if (respuesta == javax.swing.JOptionPane.YES_OPTION) {
-    dao.TurnoDAO dao = new dao.TurnoDAO();
-
-    if (dao.eliminarTurno(id)) {
+    if (fila == -1) {
         javax.swing.JOptionPane.showMessageDialog(this,
-                "Turno eliminado correctamente.");
-        cargarTurnos();
-
-        jTextField1.setText("");
-        jTextField2.setText("");
-        jTextField3.setText("");
-        jTextField4.setText("");
-        jTextField5.setText("");
-    } else {
-        javax.swing.JOptionPane.showMessageDialog(this,
-                "No se pudo eliminar el turno.");
+                "Seleccioná un turno de la tabla para eliminarlo.");
+        return;
     }
-}
-    }//GEN-LAST:event_jButton3ActionPerformed
 
-    private void jButton4ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton4ActionPerformed
-   jTextField1.setText("");
-jTextField2.setText("");
-jTextField3.setText("");
-jTextField4.setText("");
-jTextField5.setText("");
+    int id = Integer.parseInt(
+            jTable1.getValueAt(fila, 0).toString());
 
-jTable1.clearSelection();
-    }//GEN-LAST:event_jButton4ActionPerformed
+    int respuesta = javax.swing.JOptionPane.showConfirmDialog(this,
+            "¿Estás segura de que querés eliminar este turno?",
+            "Confirmar eliminación",
+            javax.swing.JOptionPane.YES_NO_OPTION);
 
-    private void jTextField6ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jTextField6ActionPerformed
+    if (respuesta == javax.swing.JOptionPane.YES_OPTION) {
+        dao.TurnoDAO dao = new dao.TurnoDAO();
+
+        if (dao.eliminarTurno(id)) {
+            javax.swing.JOptionPane.showMessageDialog(this,
+                    "Turno eliminado correctamente.");
+
+            cargarTurnos();
+
+            txtCliente.setText("");
+            txtTelefono.setText("");
+            txtFecha.setText("");
+            txtHora.setText("");
+            txtServicio.setText("");
+
+            cmbClientes.setSelectedIndex(-1);
+            cmbServicios.setSelectedIndex(-1);
+
+            jTable1.clearSelection();
+
+        } else {
+            javax.swing.JOptionPane.showMessageDialog(this,
+                    "No se pudo eliminar el turno.");
+        }
+    }
+
+
+    }//GEN-LAST:event_btnEliminarTurnoActionPerformed
+
+    private void btnLimpiarCamposActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnLimpiarCamposActionPerformed
+                                         
+    txtCliente.setText("");
+    txtTelefono.setText("");
+    txtFecha.setText("");
+    txtHora.setText("");
+    txtServicio.setText("");
+    txtFiltrarPorFecha.setText("");
+    
+    cmbClientes.setSelectedIndex(-1);
+    cmbServicios.setSelectedIndex(-1);
+
+    jTable1.clearSelection();
+
+    }//GEN-LAST:event_btnLimpiarCamposActionPerformed
+
+    private void txtFiltrarPorFechaActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_txtFiltrarPorFechaActionPerformed
         // TODO add your handling code here:
-    }//GEN-LAST:event_jTextField6ActionPerformed
+    }//GEN-LAST:event_txtFiltrarPorFechaActionPerformed
 
-    private void jButton5ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton5ActionPerformed
-   String fecha = jTextField6.getText().trim();
+    private void btnFiltrarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnFiltrarActionPerformed
+                                         
+    String fecha = txtFiltrarPorFecha.getText().trim();
 
-if (fecha.isEmpty()) {
-    javax.swing.JOptionPane.showMessageDialog(this,
-            "Ingresá una fecha para filtrar. Formato: AAAA-MM-DD.");
-    return;
-}
-
-try {
-    java.time.LocalDate.parse(fecha);
-
-    dao.TurnoDAO dao = new dao.TurnoDAO();
-    java.util.List<model.Turno> lista = dao.filtrarPorFecha(fecha);
-
-    javax.swing.table.DefaultTableModel modelo =
-            (javax.swing.table.DefaultTableModel) jTable1.getModel();
-
-    modelo.setRowCount(0);
-
-    for (model.Turno turno : lista) {
-        modelo.addRow(new Object[]{
-            turno.getId(),
-            turno.getCliente(),
-            turno.getTelefono(),
-            turno.getFecha(),
-            turno.getHora(),
-            turno.getServicio()
-        });
-    }
-
-    if (lista.isEmpty()) {
+    if (fecha.isEmpty()) {
         javax.swing.JOptionPane.showMessageDialog(this,
-                "No hay turnos para esa fecha.");
+                "Ingresá una fecha para filtrar. Formato: AAAA-MM-DD.");
+        return;
     }
 
-} catch (java.time.format.DateTimeParseException e) {
-    javax.swing.JOptionPane.showMessageDialog(this,
-            "La fecha no es válida. Usá el formato AAAA-MM-DD.");
-}
-    }//GEN-LAST:event_jButton5ActionPerformed
+    try {
+        java.time.LocalDate.parse(fecha);
 
-    private void jButton6ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton6ActionPerformed
+        dao.TurnoDAO dao = new dao.TurnoDAO();
+        java.util.List<model.Turno> lista = dao.filtrarPorFecha(fecha);
+
+        javax.swing.table.DefaultTableModel modelo =
+                (javax.swing.table.DefaultTableModel) jTable1.getModel();
+
+        modelo.setRowCount(0);
+
+        for (model.Turno turno : lista) {
+            modelo.addRow(new Object[]{
+                turno.getId(),
+                turno.getCliente().getNombre(),
+                turno.getCliente().getTelefono(),
+                turno.getFecha(),
+                turno.getHora(),
+                turno.getServicio().getNombreServicio()
+            });
+        }
+
+        jTable1.clearSelection();
+
+        if (lista.isEmpty()) {
+            javax.swing.JOptionPane.showMessageDialog(this,
+                    "No hay turnos para esa fecha.");
+        }
+
+    } catch (java.time.format.DateTimeParseException e) {
+        javax.swing.JOptionPane.showMessageDialog(this,
+                "La fecha no es válida. Usá el formato AAAA-MM-DD.");
+    }
+
+
+
+    }//GEN-LAST:event_btnFiltrarActionPerformed
+
+    private void btnMostrarTodosActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnMostrarTodosActionPerformed
  cargarTurnos();
-jTextField6.setText("");
-    }//GEN-LAST:event_jButton6ActionPerformed
+txtFiltrarPorFecha.setText("");
+    }//GEN-LAST:event_btnMostrarTodosActionPerformed
 
-    private void jTextField2ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jTextField2ActionPerformed
+    private void txtTelefonoActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_txtTelefonoActionPerformed
         // TODO add your handling code here:
-    }//GEN-LAST:event_jTextField2ActionPerformed
+    }//GEN-LAST:event_txtTelefonoActionPerformed
 
-    private void jTextField3ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jTextField3ActionPerformed
+    private void txtFechaActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_txtFechaActionPerformed
         // TODO add your handling code here:
-    }//GEN-LAST:event_jTextField3ActionPerformed
+    }//GEN-LAST:event_txtFechaActionPerformed
+
+    private void btnNuevoClienteActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnNuevoClienteActionPerformed
+                                         
+    String nombre = txtCliente.getText().trim();
+    String telefono = txtTelefono.getText().trim();
+
+    if (nombre.isEmpty() || telefono.isEmpty()) {
+        javax.swing.JOptionPane.showMessageDialog(this,
+                "Ingresá el nombre y el teléfono del cliente.");
+        return;
+    }
+
+    try {
+        dao.TurnoDAO dao = new dao.TurnoDAO();
+
+        model.Cliente cliente = new model.Cliente(
+                0, nombre, telefono);
+
+        if (dao.insertarCliente(cliente)) {
+            javax.swing.JOptionPane.showMessageDialog(this,
+                    "Cliente registrado correctamente.");
+
+            cargarClientes();
+
+            txtCliente.setText("");
+            txtTelefono.setText("");
+
+        } else {
+            javax.swing.JOptionPane.showMessageDialog(this,
+                    "No se pudo registrar el cliente. Puede que ya exista.");
+        }
+
+    } catch (Exception e) {
+        javax.swing.JOptionPane.showMessageDialog(this,
+                "Error al registrar el cliente: " + e.getMessage());
+    }
+
+
+    }//GEN-LAST:event_btnNuevoClienteActionPerformed
+
+    private void cmbClientesActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_cmbClientesActionPerformed
+                                                 
+
+    model.Cliente cliente =
+            (model.Cliente) cmbClientes.getSelectedItem();
+
+    if (cliente != null) {
+        txtTelefono.setText(cliente.getTelefono());
+    }
+
+    }//GEN-LAST:event_cmbClientesActionPerformed
+
+    private void txtClienteActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_txtClienteActionPerformed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_txtClienteActionPerformed
+
+    private void cmbServiciosActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_cmbServiciosActionPerformed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_cmbServiciosActionPerformed
 
     /**
      * @param args the command line arguments
@@ -541,12 +760,15 @@ jTextField6.setText("");
     }
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
-    private javax.swing.JButton jButton1;
-    private javax.swing.JButton jButton2;
-    private javax.swing.JButton jButton3;
-    private javax.swing.JButton jButton4;
-    private javax.swing.JButton jButton5;
-    private javax.swing.JButton jButton6;
+    private javax.swing.JButton btnEliminarTurno;
+    private javax.swing.JButton btnFiltrar;
+    private javax.swing.JButton btnGuardarTurno;
+    private javax.swing.JButton btnLimpiarCampos;
+    private javax.swing.JButton btnModificarTurno;
+    private javax.swing.JButton btnMostrarTodos;
+    private javax.swing.JButton btnNuevoCliente;
+    private javax.swing.JComboBox<Cliente> cmbClientes;
+    private javax.swing.JComboBox<Servicio> cmbServicios;
     private javax.swing.JLabel jLabel1;
     private javax.swing.JLabel jLabel2;
     private javax.swing.JLabel jLabel3;
@@ -556,11 +778,11 @@ jTextField6.setText("");
     private javax.swing.JLabel jLabel7;
     private javax.swing.JScrollPane jScrollPane1;
     private javax.swing.JTable jTable1;
-    private javax.swing.JTextField jTextField1;
-    private javax.swing.JTextField jTextField2;
-    private javax.swing.JTextField jTextField3;
-    private javax.swing.JTextField jTextField4;
-    private javax.swing.JTextField jTextField5;
-    private javax.swing.JTextField jTextField6;
+    private javax.swing.JTextField txtCliente;
+    private javax.swing.JTextField txtFecha;
+    private javax.swing.JTextField txtFiltrarPorFecha;
+    private javax.swing.JTextField txtHora;
+    private javax.swing.JTextField txtServicio;
+    private javax.swing.JTextField txtTelefono;
     // End of variables declaration//GEN-END:variables
 }

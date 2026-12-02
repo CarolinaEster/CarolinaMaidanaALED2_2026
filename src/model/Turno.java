@@ -4,20 +4,18 @@ package model;
 public class Turno {
 
     private int id;
-    private String cliente;
-    private String telefono;
+    private Cliente cliente;
     private String fecha;
     private String hora;
-    private String servicio;
+    private Servicio servicio;
 
     public Turno() {
     }
 
-    public Turno(int id, String cliente, String telefono,
-                 String fecha, String hora, String servicio) {
+    public Turno(int id, Cliente cliente, String fecha,
+                 String hora, Servicio servicio) {
         this.id = id;
         this.cliente = cliente;
-        this.telefono = telefono;
         this.fecha = fecha;
         this.hora = hora;
         this.servicio = servicio;
@@ -31,20 +29,12 @@ public class Turno {
         this.id = id;
     }
 
-    public String getCliente() {
+    public Cliente getCliente() {
         return cliente;
     }
 
-    public void setCliente(String cliente) {
+    public void setCliente(Cliente cliente) {
         this.cliente = cliente;
-    }
-
-    public String getTelefono() {
-        return telefono;
-    }
-
-    public void setTelefono(String telefono) {
-        this.telefono = telefono;
     }
 
     public String getFecha() {
@@ -63,11 +53,11 @@ public class Turno {
         this.hora = hora;
     }
 
-    public String getServicio() {
+    public Servicio getServicio() {
         return servicio;
     }
 
-    public void setServicio(String servicio) {
+    public void setServicio(Servicio servicio) {
         this.servicio = servicio;
     }
 }
